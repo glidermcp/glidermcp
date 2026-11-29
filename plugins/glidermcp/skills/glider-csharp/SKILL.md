@@ -27,6 +27,8 @@ A loaded workspace can belong to another worktree. Changing the shell directory 
 - For a large solution, load the relevant project when its scope is sufficient. Widen the workspace when cross-project evidence is needed.
 
 Glider 20.0.0 `server_status` reports the response limit as `maxResponseChars` (default 40,000; 0 means off). A server launch option sets it, not a call argument.
+Glider 20.1.0 can run with read access only, set by `--read-only`, `GLIDER_READ_ONLY=1`, or a policy file. Edit, refactor, and feedback tools are then absent, and a direct or `batch` call returns `tool_not_permitted`.
+`server_status` shows the active policy in `toolPolicy`. An invalid machine policy file leaves only `server_status`.
 With `includeProjects`, `projects` is `{ paging, items }`, paged by `projectsSkip` and `projectsTake` (default 200), with an optional `pathStyle`. `projectCount` is always the total.
 Raw workspace diagnostic messages page with `workspaceDiagnosticsSkip` and `workspaceDiagnosticsTake`. Grouped ones keep one example per group, with an exact `groupCount` and `groupsTruncated`.
 `load` and `reload` return the longest project-list prefix that fits, with `projectsTruncated`. Page the rest through `server_status`.
@@ -161,6 +163,7 @@ For package APIs, dependency cleanup, or project architecture, read [dependencie
 
 Check `success`, application state, coverage, and recovery guidance before continuing.
 If an edit applied but synchronization failed, refresh the workspace and verify the result. Do not repeat the write blindly.
+If a tool returns `tool_not_permitted`, report the restriction and the change you would make. Do not retry the call.
 For incomplete results, follow the suggested scope or pagination instead of claiming complete coverage.
 Glider 20.0.0 lowers the default response limit from 60,000 to 40,000 characters, so paged tools return fewer rows per page.
 A cut page reports the flag its tool names (`truncatedForSize`, or `truncated` on `changed_symbols`) and `nextSkip`.

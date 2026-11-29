@@ -62,6 +62,11 @@ Keep the before text, diff, and loaded after-state consistent. Follow result pag
 
 Use returned current symbol keys with `analyze_change_impact` where available. Inspect relevant callers, implementations, overrides, and tests.
 Set `depth` to 2 or more on `analyze_change_impact` when a bounded transitive view materially helps the review.
+Glider 20.1.0 pages overrides like callers and implementations: `overridesSkip` and `overridesTake` (default 50), with `overrides` as `{ count, paging, items }`. Earlier packages return every override in one list.
+The callers, implementations, overrides, and cascade pages share one response. Each reports its own `truncatedForSize` and `nextSkip`.
+Page callers, implementations, or overrides with `depth` 1. Every page at `depth` 2 or more expands the whole cascade again.
+The reference and cascade `topProjects` and `topFiles` lists hold 25 rows. A cut list reports an exact `topProjectsCount` or `topFilesCount` and appears in `truncatedLists`.
+For every referencing file or project, page `find_references` with `groupBy`. A group can continue on the next page.
 Glider 18.0.0 removed `get_cascade_impact`; earlier packages keep it as a separate tool.
 Discover fresh keys when the current workspace cannot resolve a returned key. Never invent a replacement key from a name.
 

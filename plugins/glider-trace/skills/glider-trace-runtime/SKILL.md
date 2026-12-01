@@ -57,7 +57,13 @@ Do not repeat a command or capture to recover omitted response text.
 A test run with `testCountStatus: "exact"` already supplies totals, executed and abnormal counts, and `testResults` names.
 A complete `testOutputSignals`, the `runnerOutput` streams, and `failureSources` supply warnings, runner errors, and the failing source lines.
 Do not reopen TRX, stdout, stderr, or the test source only to repeat those facts.
-`failureSources` reads the current file after the run; it does not prove that the tested binary was built from that text.
+GliderTrace 3.3.0 adds `command`, `effectiveFilter`, and `rerunFilters`, so `session.json` is not needed for the runner arguments or filter.
+It adds `testOutputInfo` and per-message `positions`, so stdout and stderr are not needed for INFO lines or a signal's location.
+Pass a position as `trace_query_log` `startLine`, with that stream's log artifact as `sourceId`.
+It adds test host, adapter, and target framework fields; [execution](references/execution.md#interpret-test-results) explains their unknown values.
+`failureSources` reads the current file after the run. From 3.3.0, `pdbChecksum: "match"` ties that file to the PDB of an assembly on disk; it does not prove which binary the test host loaded.
+`mismatch` means the lines may not be the code that ran. `unknown` gives `pdbChecksumReason` and is not a mismatch. Do not read PDB bytes to repeat this check.
+Before 3.3.0, nothing ties the excerpt to the tested binary.
 
 Use raw fallback for a concrete unresolved question, contradiction, or relevant partial, unavailable, or unsupported analysis.
 First verify that the reader supports the event kinds or fields needed to resolve that gap.

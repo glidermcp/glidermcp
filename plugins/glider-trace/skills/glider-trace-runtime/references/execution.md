@@ -54,13 +54,13 @@ GliderTrace 3.3.0 adds these `trace_run_tests` fields; `trace_get_session` retur
   A project `VSTestTestCaseFilter` property can apply a filter GliderTrace does not see. A redacted or truncated filter cannot be rerun as written.
   `rerunFilters` lists the filter of each automatic rerun attempt; it is empty when no rerun ran.
 - Each `testOutputSignals` message gives `consoleMatch` and up to two `positions`. Pass a position's `line` as `trace_query_log` `startLine`, with that stream's log artifact as `sourceId`.
-  `absent` compared two complete captures. `unknown` means a truncated, stopped, or oversized capture, not absence.
+  `absent` means both complete captures were compared. `unknown` means a truncated, stopped, or oversized capture, not absence.
 - `testOutputInfo` counts console INFO lines and gives the first and last lines and up to three patterns with digits masked. An empty `last` means `first` holds every INFO line; a null `lines` means an incomplete capture.
   Positions and `testOutputInfo` cover the initial attempt only.
 - `testHostRuntime` and `testHostArchitecture` come only from the xUnit VSTest adapter banner (`testHostSource: "xunitBanner"`). MSTest and NUnit print none, so their values are `unknown`, usually with `testHostReason: "noBanner"`.
 - `adapterCompatibility: "verified"` means every expected test assembly has a Passed or Failed result. It says nothing about the host, and GliderTrace never reports an incompatible adapter. `unknown` adds `adapterCompatibilityReason`.
-- `requestedTargetFramework` is the `framework` argument or the framework `dotnet test` printed. It is neither the observed host nor the assembly's declared framework.
-  With runner `vstest` or `vstest-console` and no `framework`, it is `unknown` with source `none`; that is expected. Read the project only when the declared framework matters.
+- `requestedTargetFramework` is the requested or reported framework, not the observed host. With `requestedTargetFrameworkSource: "dotnetTest"` it is the framework `dotnet test` reported, so no project read is needed.
+  With runner `vstest` or `vstest-console` and no `framework`, it is `unknown` with source `none`; that is expected. Only then, and only when the framework matters, read the project or `runtimeconfig.json`.
 
 Some console facts remain outside these fields: the console line of an assertion, the line of a `runnerOutput` entry, and the VSTest and adapter banners.
 For such a named gap, use a bounded `trace_query_log` read with `text` or `startLine` on the stdout or stderr log artifact.

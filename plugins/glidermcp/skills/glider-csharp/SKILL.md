@@ -114,7 +114,7 @@ Choose the next operation from the task, not from a fixed checklist:
 | Nearby source context | When a source path exists, read `filePath` with a bounded range around `lineNumber` through `get_file_contents`. |
 | Declaration details or additional locations | Use `get_symbol_info` with the selected key. |
 | External definition | Use `view_external_definition`; source tools require source declarations. |
-| Interface or abstract implementations | Use `find_implementations` with the selected key. |
+| Interface or abstract implementations | Use `find_implementations` with the selected key. UNRELEASED builds mark each type of an interface with `relation`. A member added to the interface goes into the `direct` types. An `inherited` type gets it from `inheritedFrom`, unless that class declares it abstract. |
 | Overrides of a virtual or abstract member | Use `find_overrides` with the member key. |
 | Incoming calls or type dependencies | Use `find_callers`, or `get_type_dependencies` with a source type key. |
 | Outgoing targets and invocation locations | Use `get_outgoing_calls`. Check [discovery and source](references/discovery.md#outgoing-call-evidence) for optional call-site support. |

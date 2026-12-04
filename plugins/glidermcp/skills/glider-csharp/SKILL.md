@@ -60,7 +60,7 @@ Production verifies approved public keys compiled into the build. Editable cache
 
 Read `licenseType` and `notice` with `pricingUrl` and `termsUrl`. `valid` describes the signed grant, not free-use permission.
 `commercial` requires verified production rights and includes `paidThrough`. `sandbox` identifies a test grant without production rights.
-`free` preserves non-commercial and open-source use, 30-day organization evaluation, and commercial use until paid plans are offered publicly.
+`free` covers non-commercial use, open-source projects, and a 30-day organization evaluation. Other commercial use needs a paid license.
 The packaged LICENSE controls the installed version. These fields supply no credentials or account identifiers.
 
 Each environment has a separate default profile under `~/.glidermcp/licenses/` and a separate vault namespace.
@@ -80,6 +80,19 @@ The credential vault is the default. Current macOS app signatures can prevent ac
 Windows and Linux native vault checks remain open.
 Use `glider auth login --credential-store file` only with the user's explicit consent to private file storage.
 The file store uses OS-user permissions, without vault encryption. Do not silently change the credential store or weaken OS security settings.
+
+## Free-use reminder and pause
+
+Glider 20.3.0 adds `licenseReminder` and `freeUse` to `server_status`. Both are local and need no network.
+`licenseReminder` is present only when a reminder is due. Follow its `guidance`: tell the user once in the session, in one sentence, after the current step.
+Do not repeat the reminder in the session, and do not stop the task for it. `freeUse` shows the state without text: `gate`, `confirmBy`, `confirmedUntil`, and `record`.
+
+Thirty days after the first start on a computer without a paid license, Glider pauses every tool except `server_status`.
+A direct or `batch` call then returns `license_confirmation_required`, and `licenseReminder.reason` is `confirmation_required`.
+Tell the user that the tools are paused: end the reply with `licenseReminder.message`. Do not run its commands yourself.
+A person runs `glider license confirm-free-use` (valid for one year) or signs in with a paid license: `glider auth login`.
+Without a global installation, replace `glider` with `dotnet tool exec "glider@*" --` in these commands.
+`GLIDER_FREE_USE_CONFIRMED=1` in the server environment prevents the pause, for CI runners whose owner accepts the license terms.
 
 ## Discover and read code
 

@@ -53,14 +53,19 @@ GliderTrace 3.3.0 adds these `trace_run_tests` fields; `trace_get_session` retur
 - `command` is the initial runner command. `effectiveFilter` is the filter GliderTrace passed, or null, and `effectiveFilterSource` is `tests`, `filter`, `testCaseFilter`, `runSettings`, or `none`.
   A project `VSTestTestCaseFilter` property can apply a filter GliderTrace does not see. A redacted or truncated filter cannot be rerun as written.
   `rerunFilters` lists the filter of each automatic rerun attempt; it is empty when no rerun ran.
-- Each `testOutputSignals` message gives `consoleMatch` and up to two `positions`. Pass a position's `line` as `trace_query_log` `startLine`, with that stream's log artifact as `sourceId`.
+- Each `testOutputSignals` message gives `consoleMatch` and up to two `positions`. A position is a stdout or stderr line that equals the message after console prefixes are removed.
+  Pass its `line` as `trace_query_log` `startLine`, with that stream's log artifact as `sourceId`.
   `absent` means both complete captures were compared. `unknown` means a truncated, stopped, or oversized capture, not absence.
-- `testOutputInfo` counts console INFO lines and gives the first and last lines and up to three patterns with digits masked. An empty `last` means `first` holds every INFO line; a null `lines` means an incomplete capture.
-  Positions and `testOutputInfo` cover the initial attempt only.
-- `testHostRuntime` and `testHostArchitecture` come only from the xUnit VSTest adapter banner (`testHostSource: "xunitBanner"`). MSTest and NUnit print none, so their values are `unknown`, usually with `testHostReason: "noBanner"`.
+- `testOutputInfo` counts console lines that start with `INFO`, `INF`, `[Information]`, `Information:`, or `info:`. It gives the first and last lines and up to three patterns with digits masked.
+  An empty `last` means `first` holds every INFO line; a null `lines` means an incomplete capture. Positions and `testOutputInfo` cover the initial attempt only.
+- `testHostRuntime` and `testHostArchitecture` copy the runtime text and the bitness in parentheses from the xUnit VSTest adapter banner of the initial attempt (`testHostSource: "xunitBanner"`). The banner comes from the TRX run output, or from the console when no TRX exists.
+  MSTest and NUnit print no banner, so their values are `unknown`. Without one banner value for every test source, `testHostReason` is `noBanner`, `captureIncomplete`, `conflictingBanners`, or `mixedHosts`.
 - `adapterCompatibility: "verified"` means every expected test assembly has a Passed or Failed result. It says nothing about the host, and GliderTrace never reports an incompatible adapter. `unknown` adds `adapterCompatibilityReason`.
 - `requestedTargetFramework` is the requested or reported framework, not the observed host. With `requestedTargetFrameworkSource: "dotnetTest"` it is the framework `dotnet test` reported, so no project read is needed.
   With runner `vstest` or `vstest-console` and no `framework`, it is `unknown` with source `none`; that is expected. Only then, and only when the framework matters, read the project or `runtimeconfig.json`.
+- `failureSources` reads the current file after the run. Each entry gives `pdbChecksum`. `match` means the file on disk has the checksum that the portable PDB of an assembly on disk records; it does not prove which binary the test host loaded.
+  `mismatch` means the file differs from that compilation, so the lines may not be the code that ran. `unknown` is not a mismatch; `pdbChecksumReason` names the missing input, such as `pdbNotFound` or `notPortablePdb`.
+  Do not read PDB bytes to repeat this check. Before 3.3.0, nothing ties the excerpt to the tested binary.
 
 Some console facts remain outside these fields: the console line of an assertion, the line of a `runnerOutput` entry, and the VSTest and adapter banners.
 For such a named gap, use a bounded `trace_query_log` read with `text` or `startLine` on the stdout or stderr log artifact.

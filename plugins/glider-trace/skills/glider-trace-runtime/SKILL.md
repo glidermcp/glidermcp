@@ -10,8 +10,9 @@ The call shapes below cover common paths. Read a reference only when a specific 
 
 ## Establish the workspace
 
-Call `trace_status` once with empty arguments and compare its trusted roots with the intended checkout.
-A shell directory change does not retarget the server; relative paths use its primary root. Trust more roots only on explicit user intent.
+Call `trace_status` once with empty arguments and compare its active root with the intended checkout. Relative paths use the active root.
+If it differs, call `trace_load_workspace`; a shell directory change does not switch it. All clients of one server share the active root.
+Trust a new root only on explicit user intent.
 Use `includeDetails: true` for a policy problem and `includeEnvironment: true` for runner availability.
 Read [prerequisites](references/prerequisites.md) for dependencies, or [licensing](references/licensing.md) for activation and expiry recovery.
 
@@ -41,7 +42,7 @@ Reuse summaries. For an omitted fact, use filters, pagination, or `outputLimit` 
 Conclude when the evidence supports the diagnosis, target identity, and stated limits.
 
 A test run with `testCountStatus: "exact"` supplies totals and `testResults` names; `testOutputSignals`, `runnerOutput`, and `failureSources` give warnings, runner errors, and failing source lines.
-From 3.3.0 it also gives the runner command, filters, INFO summaries, stream positions, and host, adapter, framework, and PDB checksum fields.
+It also gives the runner command, filters, INFO summaries, stream positions, and host, adapter, framework, and PDB checksum fields.
 Do not reopen TRX, stdout, stderr, `session.json`, sources, or PDBs to repeat them; [execution](references/execution.md#interpret-test-results) explains each field.
 
 Use raw fallback only for a concrete unresolved question, a contradiction, relevant partial analysis, or a requested independent check, with a reader that supports the needed event kinds.

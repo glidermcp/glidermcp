@@ -8,12 +8,10 @@ Each returned sample includes its full stored stack, which can be incomplete bec
 `sampleLimit: 0` omits samples; increase it only when samples answer a missing question.
 `totalApprox` counts exception groups, not throws. `limit` limits groups, not occurrences.
 
-GliderTrace 3.0.0 and later add `matchedEventCount`, `groupsTruncated`, and a `details` query. Check returned fields before using them.
 `matchedEventCount` counts all matching stored events before group and sample limits.
 `groupsTruncated` identifies groups omitted from this response. `samplesTruncated` identifies omitted occurrences within a group.
 The `details` query selects exception events and preserves the summary's text and severity filters.
 Use that query for omitted occurrences, then follow `nextCursor` with the same filters.
-On older servers, construct the equivalent `trace_query_events` request from the installed schema.
 
 Reuse an unchanged summary when it already answers counts, sample stacks, identity, and coverage for the task.
 Request event detail for a specific missing occurrence or frame, not to repeat the same summary.
@@ -39,8 +37,7 @@ Results are compact JSON fields beside `success`. Follow each tool schema for su
 Read `coverage` and warnings. Capture or analysis gaps prevent an absence claim when no matching events appear.
 Output summaries and result pages can omit detail without changing capture coverage.
 
-GliderTrace 2.0.1 and later expose `coverage.capture` and per-artifact `coverage.analysis`; `coverage.complete` remains the conservative aggregate.
-Check returned fields and server instructions. Older sessions can lack decode records.
+`coverage.capture` and per-artifact `coverage.analysis` are separate; `coverage.complete` is the conservative aggregate.
 Each `runtimeExceptions` analysis reports `complete`, `partial`, or `unavailable`, observed/stored counts, and gaps.
 A null `observedEvents` means unknown. Older nettrace sessions without decode records report unavailable analysis.
 Complete analysis describes CLR throws within the retained artifact. It establishes neither provider coverage nor complete process history.
@@ -58,7 +55,7 @@ For event queries, retain the session, kinds, text, and minimum severity across 
 
 ### Inspect runtime exception events
 
-GliderTrace 2.0.1 and later normalize CLR `Exception/Start` events from EventPipe capture and nettrace import.
+GliderTrace normalizes CLR `Exception/Start` events from EventPipe capture and nettrace import.
 Use `trace_exceptions` for groups and `trace_query_events` with `kinds: ["exception"]` for individual throws. Read [capture.md](capture.md) for bounds.
 `exceptionType`, `message`, and available frames describe the throw. Missing stacks remain an explicit analysis gap.
 
@@ -72,8 +69,7 @@ Inspect analysis gaps before interpreting absent exceptions. Reuse retained arti
 
 ### Interpret CPU hotspots and call paths
 
-Check the installed schema. Servers with `pathLimit` and `maxPathDepth` return `callPaths` and `cpuCoverage` beside flat rows.
-Older servers return flat rows only. Flat rows cannot establish caller edges; do not join them into a path.
+`trace_hotspots` returns `callPaths` and `cpuCoverage` beside flat rows. Flat rows cannot establish caller edges; do not join them into a path.
 
 Each path is one observed sample stack. `frameOrder` is `rootToLeaf`: the first frame is the outermost listed caller.
 Recursion keeps repeated frames, and a callee with two callers appears in two paths.
@@ -96,9 +92,7 @@ Raise `pathLimit` or `maxPathDepth` first when a needed path is only truncated. 
 
 ### Recover text exception relationships
 
-GliderTrace 1.4.1 and later expose `source` and `exceptionRelation` on recognized text exceptions.
-Check the installed server instructions and returned fields before relying on this contract.
-Versions before 1.4.1 lack these fields. Older stored sessions can also lack them.
+Recognized text exceptions have `source` and `exceptionRelation`.
 Missing fields in older sessions mean unknown provenance. Use retained artifacts when structured evidence cannot answer the task.
 
 Explicit inner-exception markers establish supported linear chains. `chainId` identifies a chain; `parentEvidenceId` identifies the enclosing exception.
@@ -118,9 +112,7 @@ Chain relationships and source positions remain usable without a retained raw co
 `source.timestampBasis` is `ingestion` for imported text or `collection` for captured command output.
 Neither basis establishes original event time. Group `timestampBasis` can also be `unknown` or `mixed`.
 
-Earlier builds retain at most three samples per group. Group rank does not establish source order.
-GliderTrace 2.0.1 and later expose `sampleLimit`: one sample by default, with values from zero to three.
-Check the installed schema; versions before 2.0.1 lack this parameter and `trace_query_log`.
+Group rank does not establish source order. `sampleLimit` is one by default, with values from zero to three.
 `samplesTruncated` identifies omitted occurrences. Use `trace_query_events` for omitted members and full event detail.
 `sourceRanges` gives per-source position bounds and counts; `chainCount` counts distinct known chains among stored matching events.
 These summaries do not count unobserved failures. Missing optional sample metadata means unavailable, not a negative finding.

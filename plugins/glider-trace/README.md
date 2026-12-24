@@ -2,6 +2,9 @@
 
 Connect your agent to local .NET command, test, and runtime evidence. This plugin includes the `glider-trace-runtime` skill.
 
+In a client that supports [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview), such as Claude Code, a manual connection is enough: the server delivers the same skill.
+Use the plugin for other clients, such as Codex, or for the [Claude Code specialist](#claude-code-specialist). It turns off the server copy with `GLIDER_SKILLS=0`, so the skill appears once.
+
 ## Install and connect
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and make `dotnet` available on PATH.

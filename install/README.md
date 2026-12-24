@@ -118,6 +118,8 @@ Do not add a Keep stdio startup entry for each agent. Keep the same store and to
 We recommend the skill for each product you use. Skills guide tool selection, workspace checks, and interpretation of results.
 A [server plugin](../README.md#plugins-and-skills) installs its skill and its MCP connection together.
 The Keep plugin supplies a skill only and preserves your existing HTTP connection.
+The GliderTrace server delivers its own skill to clients that support [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview), such as Claude Code. Install a copy only for other clients, such as Codex and Cursor.
+If a client shows that skill twice, set `GLIDER_SKILLS=0` in the server environment.
 If your connection already works, copy only the skill directory, including all its references.
 
 | Product | Source directory | Skill name |

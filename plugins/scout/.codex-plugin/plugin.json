@@ -1,13 +1,13 @@
 {
   "name": "scout",
-  "version": "0.2.0",
-  "description": "Connect coding agents to the local Scout universal code search MCP server.",
+  "version": "0.2.1",
+  "description": "Frozen, no further releases. Connect coding agents to the local Scout universal code search MCP server.",
   "author": {
     "name": "GliderMCP",
     "email": "feedback@glidermcp.com",
     "url": "https://glidermcp.com"
   },
-  "homepage": "https://glidermcp.com/scout",
+  "homepage": "https://github.com/glidermcp/scout",
   "repository": "https://github.com/glidermcp/glidermcp.com",
   "license": "MIT",
   "keywords": [
@@ -22,13 +22,13 @@
   "interface": {
     "displayName": "Scout",
     "shortDescription": "Universal code search for coding agents",
-    "longDescription": "Use Scout to give Codex ranked fuzzy search and exhaustive strict search over any repository in any language, from a resident watcher-fresh index, with no project configuration.",
+    "longDescription": "Scout is frozen and gets no further releases. Use Scout to give Codex ranked fuzzy search and exhaustive strict search over any repository in any language, from a resident watcher-fresh index, with no project configuration.",
     "developerName": "GliderMCP",
     "category": "Coding",
     "capabilities": [
       "Interactive"
     ],
-    "websiteURL": "https://glidermcp.com/scout",
+    "websiteURL": "https://github.com/glidermcp/scout",
     "defaultPrompt": [
       "Use Scout to search this repository for the relevant code before reading files."
     ],

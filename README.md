@@ -10,7 +10,7 @@ Local tools for coding agents. Start with **Glider** to navigate, analyze, edit,
 | --- | --- |
 | [**Glider**](https://glidermcp.com/glider/installation) | C#/.NET navigation, diagnostics, analysis, edits, and refactors |
 | [**TGlider**](https://glidermcp.com/tglider/installation) | TypeScript and JavaScript navigation, analysis, and edits |
-| [**Scout**](https://glidermcp.com/scout/installation) | Repository search across files, text, code patterns, and concepts |
+| [**Scout**](https://github.com/glidermcp/scout) (frozen) | Repository search. No further releases; the source is public under MIT. |
 | [**JGlider preview**](https://glidermcp.com/jglider/installation) | Read-only Java source and compiler evidence |
 | [**Keep alpha**](https://github.com/glidermcp/keep#setup) | Shared local documents and project knowledge |
 | [**GliderTrace**](https://glidermcp.com/glider-trace/installation) | Command execution, tests, and .NET runtime evidence |
@@ -23,7 +23,7 @@ This repository provides plugins for Claude Code and Codex:
 
 - [Glider plugin](plugins/glidermcp/README.md)
 - [TGlider plugin](plugins/tglider/README.md)
-- [Scout plugin](plugins/scout/README.md)
+- [Scout plugin](plugins/scout/README.md) (frozen)
 - [JGlider preview plugin](plugins/jglider/README.md)
 - [Keep skill-only plugin](plugins/keep/README.md)
 - [GliderTrace plugin](plugins/glider-trace/README.md)
@@ -33,7 +33,7 @@ The Keep plugin supplies only a skill; connect one shared Keep HTTP server separ
 Glider and GliderTrace plugins require the .NET 10 SDK and NuGet access. They select the latest stable package at each server start.
 TGlider and Scout plugins use `npx` with `@latest`; a global installation is optional.
 JGlider uses `npx -y --ignore-scripts jglider@next` and requires Node.js 24+ and JDK 21+.
-TGlider requires Node.js 24+; Scout requires Node.js 18+ and npm optional dependencies. TGlider does not require Scout.
+TGlider requires Node.js 24+; Scout requires Node.js 18+ and npm optional dependencies.
 
 For a new Glider connection, install its plugin with your chosen client:
 

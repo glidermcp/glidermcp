@@ -46,7 +46,7 @@
     },
     {
       "name": "scout",
-      "description": "Universal read-only code search over any repository and any language - ranked fuzzy discovery and exhaustive strict search from a resident index, for Codex.",
+      "description": "Frozen, no further releases. Universal read-only code search over any repository and any language - ranked fuzzy discovery and exhaustive strict search from a resident index, for Codex.",
       "source": {
         "source": "local",
         "path": "./plugins/scout"

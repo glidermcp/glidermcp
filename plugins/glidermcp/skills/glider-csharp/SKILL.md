@@ -35,7 +35,7 @@ Check the status again only after a server restart or a suspected mismatch.
 | Symbol selection, source bounds, or call sites | Read [discovery](references/discovery.md). |
 
 Stop when the evidence answers the question or supports the change and its validation. A local body fix needs no caller audit; a contract change needs its callers and implementations.
-Use Scout or shell tools for other languages, unloaded files, and Git. A text match does not establish symbol identity or semantic absence.
+Use the client's search or shell tools for other languages, unloaded files, and Git. A text match does not establish symbol identity or semantic absence.
 
 ## Validate
 

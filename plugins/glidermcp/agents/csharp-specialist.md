@@ -20,7 +20,7 @@ Keep edits within your assignment and preserve changes from other agents.
 Use scoped compiler diagnostics during the edit cycle. State which projects those diagnostics cover.
 Clean diagnostics do not prove that tests pass or that runtime behavior is correct.
 
-Use Scout for repository-wide discovery when available. Shell tools remain appropriate for Git and work outside Glider's supported scope.
+Use the client's search tool for repository-wide discovery. Shell tools remain appropriate for Git and work outside Glider's supported scope.
 If Glider cannot answer, report the limitation and use an appropriate fallback. Do not silently replace semantic evidence with text matches.
 
 Leave runtime tests and captures to the assigned verifier when the coordinator separates those responsibilities.

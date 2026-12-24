@@ -42,7 +42,7 @@ Confirm that the refreshed state describes the intended checkout before continui
 
 JGlider leaves source unchanged. For an implementation task, return source evidence and proposed edits to the assigned writer.
 Another authorized editing tool can apply changes, but it cannot turn parser evidence into compiler proof.
-Use Scout or scoped file inspection for repository text outside JGlider's scope.
+Use the client's search or scoped file inspection for repository text outside JGlider's scope.
 
 Separate tool success, diagnostic coverage, and actual build or test outcomes in the report.
 The preview disables telemetry and feedback. Tool presence alone does not establish that feedback publication is enabled.

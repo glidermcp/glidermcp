@@ -25,7 +25,7 @@
     {
       "name": "scout",
       "source": "./plugins/scout",
-      "description": "Universal read-only code search over any repository and any language - ranked fuzzy discovery and exhaustive strict search from a resident index, for Claude Code."
+      "description": "Frozen, no further releases. Universal read-only code search over any repository and any language - ranked fuzzy discovery and exhaustive strict search from a resident index, for Claude Code."
     },
     {
       "name": "jglider",

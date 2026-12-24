@@ -26,9 +26,8 @@ A custom run stores process evidence only.
 - Use `trace_pipeline` when ordered restore, build, and test meet the requested validation. It stops at the first unsuccessful stage.
 
 Supply test assemblies for a VSTest runner. Do not infer that the server contains the project's adapters or targeting packs.
-`tests` selects exact fully qualified names with every runner from GliderTrace 3.2.0; with `dotnet-test` it needs VSTest mode, and Microsoft.Testing.Platform projects reject it.
-`framework` and `platform` with runner `vstest` need GliderTrace 3.2.1 or later.
-Runner names reserved in status are unavailable until the installed server supports them.
+`tests` selects exact fully qualified names with every runner; `dotnet-test` needs VSTest mode, and Microsoft.Testing.Platform projects reject it.
+Runner names reserved in status are not available yet.
 Explicit stage runners let a supported pipeline combine NuGet, MSBuild, and native VSTest. Inspect its installed schema first.
 
 Use `profile: "worktree"` for supported build, restore, or pipeline operations in a Git worktree.
@@ -48,7 +47,7 @@ A known-flaky annotation is a diagnostic lead, not permission to ignore the fail
 `timeoutMs` shares one deadline across initial tests and reruns. A stored timeout differs from caller cancellation.
 Inspect the stored session after an interrupted request when available. Do not repeat side effects merely because a response was lost.
 
-GliderTrace 3.3.0 adds these `trace_run_tests` fields; `trace_get_session` returns the same ones. Check returned fields on older servers.
+`trace_run_tests` and `trace_get_session` return these fields:
 
 - `command` is the initial runner command. `effectiveFilter` is the filter GliderTrace passed, or null, and `effectiveFilterSource` is `tests`, `filter`, `testCaseFilter`, `runSettings`, or `none`.
   A project `VSTestTestCaseFilter` property can apply a filter GliderTrace does not see. A redacted or truncated filter cannot be rerun as written.
@@ -65,7 +64,7 @@ GliderTrace 3.3.0 adds these `trace_run_tests` fields; `trace_get_session` retur
   With runner `vstest` or `vstest-console` and no `framework`, it is `unknown` with source `none`; that is expected. Only then, and only when the framework matters, read the project or `runtimeconfig.json`.
 - `failureSources` reads the current file after the run. Each entry gives `pdbChecksum`. `match` means the file on disk has the checksum that the portable PDB of an assembly on disk records; it does not prove which binary the test host loaded.
   `mismatch` means the file differs from that compilation, so the lines may not be the code that ran. `unknown` is not a mismatch; `pdbChecksumReason` names the missing input, such as `pdbNotFound` or `notPortablePdb`.
-  Do not read PDB bytes to repeat this check. Before 3.3.0, nothing ties the excerpt to the tested binary.
+  Do not read PDB bytes to repeat this check.
 
 Some console facts remain outside these fields: the console line of an assertion, the line of a `runnerOutput` entry, and the VSTest and adapter banners.
 For such a named gap, use a bounded `trace_query_log` read with `text` or `startLine` on the stdout or stderr log artifact.

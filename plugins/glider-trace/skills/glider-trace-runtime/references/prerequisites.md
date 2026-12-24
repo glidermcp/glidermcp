@@ -1,14 +1,13 @@
 # External tools and prerequisites
 
-This map assumes a supported GliderTrace server is already running. Read the installed schemas and `trace_status` for version-specific support.
+This map assumes a supported GliderTrace server is already running. Read `trace_status` for local support.
 Start with compact status. If an executable or runner is unavailable, use `includeEnvironment: true` to inspect local tool discovery.
-This also returns full status on builds with a compact default.
-GliderTrace 3.0.0 and later expose `includeDetails: true` for full status without executable probes. Check the installed schema first.
+Use `includeDetails: true` for full status without executable probes.
 A found executable does not prove the selected process, target framework, adapter, or workspace is supported.
 
 ## Server and project toolchains
 
-GliderTrace 1.3.0 package setup uses the .NET 10 SDK and `dotnet` on `PATH`.
+Package setup uses the .NET 10 SDK and `dotnet` on `PATH`.
 The recommended client configuration uses `dotnet tool exec "glider-trace@*" --no-http-cache --verbosity quiet --` before server arguments.
 It checks for the latest stable package at each server start. Existing servers keep their version until they restart.
 
@@ -27,7 +26,8 @@ Current collector discovery excludes executable paths inside trusted workspace r
 | GliderTrace tool or operation | External dependency | Other requirement |
 | --- | --- | --- |
 | `trace_status` | No extra executable for ordinary status. Environment discovery checks installed tools. | A running server; interpret capability reasons. |
-| `trace_add_workspace`, `trace_remove_workspace` | None. | Runtime workspace changes enabled by the operator; explicit intent for additional trust. |
+| `trace_load_workspace` | None. | A new root needs `--allow-runtime-workspaces`, `acknowledge: true`, and explicit intent. |
+| `trace_remove_workspace` | None. | Runtime workspace changes enabled by the operator; explicit intent for additional trust. |
 | `trace_list_sessions`, `trace_get_session`, `trace_query_events`, `trace_compare_sessions`, `trace_pin_session` | None. | Stored sessions and accessible artifact storage. |
 | `trace_export` | None. | Stored session; publishing the export is a separate action. |
 | `trace_list_processes` | No diagnostic CLI needed. | Local process access and runtime discovery; process support differs by host. |

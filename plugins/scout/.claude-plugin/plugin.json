@@ -1,12 +1,12 @@
 {
   "name": "scout",
-  "description": "Connect coding agents to the local Scout universal code search MCP server.",
+  "description": "Frozen, no further releases. Connect coding agents to the local Scout universal code search MCP server.",
   "author": {
     "name": "GliderMCP",
     "email": "feedback@glidermcp.com",
     "url": "https://glidermcp.com"
   },
-  "homepage": "https://glidermcp.com/scout",
+  "homepage": "https://github.com/glidermcp/scout",
   "repository": "https://github.com/glidermcp/glidermcp.com",
   "license": "MIT",
   "keywords": [
@@ -17,5 +17,5 @@
     "code-intelligence"
   ],
   "skills": "./skills/",
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

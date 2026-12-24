@@ -17,5 +17,5 @@ Use current semantic keys for exact references and direct callers only when the 
 
 This preview is read-only. Return proposed changes to the writer rather than inventing edit or refactor tools.
 Preserve other agents' work and coordinate shared project loads.
-Use Scout or scoped source inspection for unsupported repository questions and state the resulting evidence limits.
+Use the client's search or scoped source inspection for unsupported repository questions and state the resulting evidence limits.
 Return the project, source evidence, coverage, and any remaining build or test questions.

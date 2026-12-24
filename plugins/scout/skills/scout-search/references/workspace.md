@@ -29,7 +29,7 @@ Lexical search remains available throughout; semantic requests use lexical resul
 The semantic index leaves memory after 30 minutes without a semantic query and reloads on demand.
 Old unidentified semantic stores rebuild once; cached model files do not need another download.
 Worker allocation limits Scout-managed work. Search and embedding backends can use additional threads.
-See the [documentation](https://glidermcp.com/scout) for model, device, and file-exclusion settings.
+See the [Scout README](https://github.com/glidermcp/scout#configuration) for model, device, and file-exclusion settings.
 
 ## Useful Options
 

@@ -20,7 +20,7 @@ Stdio is the default. HTTP exposes MCP at `http://localhost:5002/mcp` and health
 
 ## Search Scope
 
-TGlider answers semantic questions about TypeScript and JavaScript. For literal or regex searches, use your client's search or [Scout](https://glidermcp.com/scout/installation).
+TGlider answers semantic questions about TypeScript and JavaScript. For literal or regex searches, use your client's search.
 
 ## Troubleshooting
 

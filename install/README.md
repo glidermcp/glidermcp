@@ -12,7 +12,7 @@ Copy only the server entries you need into your existing configuration.
 | Scout | `npx -y @glidermcp/scout@latest` | Node.js 18+ and npm optional dependencies |
 | JGlider preview | `npx -y --ignore-scripts jglider@next` | Node.js 24+ and JDK 21+ |
 
-TGlider does not require Scout. Add Scout independently when you need repository-wide search.
+Scout is frozen: its last version works, but gets no further releases. The example configurations no longer include it.
 See the [product installation guides](https://glidermcp.com/products) for platform requirements and verification.
 
 ## Templates and project preload
@@ -97,7 +97,7 @@ The last argument is one command string. For example:
 {"command":"cmd.exe","args":["/d","/s","/c","npx -y tglider@latest --workspace \"C:\\Projects\\MyApp\""]}
 ```
 
-Use the [TGlider](https://glidermcp.com/tglider/installation), [Scout](https://glidermcp.com/scout/installation), or [JGlider](https://glidermcp.com/jglider/installation) guide for your client's format.
+Use the [TGlider](https://glidermcp.com/tglider/installation), [Scout](https://github.com/glidermcp/scout#readme), or [JGlider](https://glidermcp.com/jglider/installation) guide for your client's format.
 Keep shell control characters out of a Windows command string.
 
 For global or offline use, install the required package version while online and launch its executable directly.
@@ -106,7 +106,7 @@ Replace `<version>` before execution. For JGlider, retain `--ignore-scripts` dur
 Set the client command to `tglider`, `scout`, or `jglider`, and remove the npx launcher arguments.
 On Windows, retain the cmd.exe wrapper for npm shims if your client requires it.
 
-Scout also supports [native installation](https://glidermcp.com/scout/setup#installers) without Node.js.
+Scout also supports [native installation](https://github.com/glidermcp/scout#readme) without Node.js.
 Use the same channel for manual updates. Fixed and offline installations still obey the package's embedded expiry.
 
 Keep uses `@glidermcp/keep@next` for its alpha and a separately managed process.

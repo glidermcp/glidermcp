@@ -12,6 +12,6 @@ Start with `find_code` for symbol discovery. Prefer semantic symbol, reference, 
 
 For edits, gather evidence first with tools for references, callers, outgoing calls, diagnostics, dependency topology, and change impact. Prefer preview-first refactoring tools where available, and refresh diagnostics after meaningful edits.
 
-TGlider has no text-search tool and does not require Scout. For repository-wide text search, use Scout's `find` when connected. Otherwise, use shell text search.
+TGlider has no text-search tool. For repository-wide text search, use the client's search tool or shell text search.
 
 Read [workspace.md](references/workspace.md) for startup, HTTP, CLI options, load recovery, and local error history in development builds.

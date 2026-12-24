@@ -37,13 +37,6 @@
         "30m"
       ]
     },
-    "scout": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@glidermcp/scout@latest"
-      ]
-    },
     "jglider": {
       "command": "npx",
       "args": [

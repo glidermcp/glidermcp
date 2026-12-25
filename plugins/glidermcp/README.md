@@ -12,6 +12,9 @@ A global product installation is optional. Check the launcher before connecting:
 dotnet tool exec "glider@*" --no-http-cache --verbosity quiet -- --version
 ```
 
+In a client that supports [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview), such as Claude Code, a manual connection is enough: the server delivers the same skill.
+Use the plugin for other clients, such as Codex, or for the [Claude Code specialist](#claude-code-specialist). It turns off the server copy with `GLIDER_SKILLS=0`, so the skill appears once.
+
 Follow the [Claude Code or Codex plugin instructions](../../README.md#plugins-and-skills), using `glidermcp@glidermcp`.
 Start a new client session after installation. The bundled stdio connection retains a 30-minute default tool timeout.
 Remove or disable an existing manual connection for this product before you enable the plugin.

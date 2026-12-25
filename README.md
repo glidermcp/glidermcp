@@ -29,14 +29,14 @@ This repository provides plugins for Claude Code and Codex:
 - [GliderTrace plugin](plugins/glider-trace/README.md)
 
 We recommend the skill for each product you use. Server plugins bundle skills with their MCP connection.
-GliderTrace needs no plugin or separate skill in clients that support [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview), such as Claude Code: its server delivers the skill.
+Glider and GliderTrace need no plugin or separate skill in clients that support [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview), such as Claude Code: their servers deliver the skills.
 The Keep plugin supplies only a skill; connect one shared Keep HTTP server separately.
 Glider and GliderTrace plugins require the .NET 10 SDK and NuGet access. They select the latest stable package at each server start.
 TGlider and Scout plugins use `npx` with `@latest`; a global installation is optional.
 JGlider uses `npx -y --ignore-scripts jglider@next` and requires Node.js 24+ and JDK 21+.
 TGlider requires Node.js 24+; Scout requires Node.js 18+ and npm optional dependencies.
 
-For a new Glider connection, install its plugin with your chosen client:
+To install the Glider plugin, use your chosen client:
 
 **Claude Code**
 

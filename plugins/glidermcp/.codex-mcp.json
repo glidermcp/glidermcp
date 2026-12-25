@@ -12,7 +12,10 @@
         "--",
         "--default-timeout",
         "30m"
-      ]
+      ],
+      "env": {
+        "GLIDER_SKILLS": "0"
+      }
     }
   }
 }

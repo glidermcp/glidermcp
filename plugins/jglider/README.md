@@ -1,5 +1,8 @@
 # JGlider plugin
 
+> **JGlider is frozen.** Development stopped in December 2026. There are no further releases, fixes, or support.
+> The last version keeps working. Its source is public under MIT at [glidermcp/jglider](https://github.com/glidermcp/jglider).
+
 Inspect Java source and supported compiler facts with the read-only JGlider preview.
 The plugin includes the `jglider-java` skill, a stdio connection, and a Claude Code Java specialist.
 
@@ -16,7 +19,7 @@ Follow the [Claude Code or Codex instructions](../../README.md#plugins-and-skill
 The plugin uses the same launcher without a fixed project path. The agent selects your project after connection.
 It starts in safe mode; it grants neither build execution nor dependency downloads.
 
-Use [project configuration](https://glidermcp.com/jglider/installation) when you need `--project` or authorized startup flags.
+Use [project configuration](https://github.com/glidermcp/jglider#install-and-connect) when you need `--project` or authorized startup flags.
 For an existing connection, install [only the skill](../../install/README.md#install-skills-without-duplicate-servers).
 Keep one registration per product. A new process selects the current preview; active processes retain their version.
 See [runtime, trust, and compiler limits](skills/jglider-java/references/preview.md).

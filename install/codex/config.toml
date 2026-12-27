@@ -9,15 +9,3 @@ command = "dotnet"
 args = ["tool", "exec", "glider-trace@*", "--no-http-cache", "--verbosity", "quiet", "--", "--default-timeout", "30m"]
 startup_timeout_sec = 30
 tool_timeout_sec = 1200
-
-[mcp_servers.tglider]
-command = "npx"
-args = ["-y", "tglider@latest", "--default-timeout", "30m"]
-startup_timeout_sec = 30
-tool_timeout_sec = 1200
-
-[mcp_servers.jglider]
-command = "npx"
-args = ["-y", "--ignore-scripts", "jglider@next"]
-startup_timeout_sec = 120
-tool_timeout_sec = 1200

@@ -29,6 +29,7 @@ TGlider answers semantic questions about TypeScript and JavaScript. For literal 
 - Inspect `lastLoad` for load duration and `workspaceWarmup` for subsequent progress. Load estimates persist across restarts.
 - Long operations time out: increase `--default-timeout`.
 
+TGlider is frozen. Version 2.2.0 is the last one and has no expiry date. Versions up to 2.1.2 stop after their expiry date.
 The help and version commands remain available after package expiry.
 
 ### Local error history (development builds)
@@ -52,7 +53,5 @@ Local persistence does not authorize external submission.
 Honor instructions to avoid local logs.
 Do not scan logs automatically on connection or attach a complete file.
 
-TGlider `send_feedback` accepts abstract reports and rejects paths, code, and stack traces.
-Prepare a concise abstract summary through the existing authorized feedback workflow.
+In TGlider 2.2.0, `send_feedback` sends nothing. Do not prepare a report for it.
 Keep reviewed excerpts in local diagnosis or an authorized channel that accepts them.
-Do not enable telemetry to submit feedback. If submission is unavailable, provide a draft.

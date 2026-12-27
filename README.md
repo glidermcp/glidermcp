@@ -9,11 +9,13 @@ Local tools for coding agents. Start with **Glider** to navigate, analyze, edit,
 | Product and installation | What it does |
 | --- | --- |
 | [**Glider**](https://glidermcp.com/glider/installation) | C#/.NET navigation, diagnostics, analysis, edits, and refactors |
-| [**TGlider**](https://glidermcp.com/tglider/installation) | TypeScript and JavaScript navigation, analysis, and edits |
-| [**Scout**](https://github.com/glidermcp/scout) (frozen) | Repository search. No further releases; the source is public under MIT. |
-| [**JGlider preview**](https://glidermcp.com/jglider/installation) | Read-only Java source and compiler evidence |
 | [**Keep alpha**](https://github.com/glidermcp/keep#setup) | Shared local documents and project knowledge |
 | [**GliderTrace**](https://glidermcp.com/glider-trace/installation) | Command execution, tests, and .NET runtime evidence |
+| [**TGlider**](https://github.com/glidermcp/tglider) (frozen) | TypeScript and JavaScript navigation, analysis, and edits |
+| [**JGlider**](https://github.com/glidermcp/jglider) (frozen) | Read-only Java source and compiler evidence |
+| [**Scout**](https://github.com/glidermcp/scout) (frozen) | Repository search |
+
+Frozen products get no further releases, fixes, or support. Their last versions keep working, and their source is public under MIT.
 
 Each product connects independently to your MCP client. Choose its installation guide for requirements, connection instructions, and verification.
 
@@ -22,9 +24,9 @@ Each product connects independently to your MCP client. Choose its installation 
 This repository provides plugins for Claude Code and Codex:
 
 - [Glider plugin](plugins/glidermcp/README.md)
-- [TGlider plugin](plugins/tglider/README.md)
+- [TGlider plugin](plugins/tglider/README.md) (frozen)
 - [Scout plugin](plugins/scout/README.md) (frozen)
-- [JGlider preview plugin](plugins/jglider/README.md)
+- [JGlider plugin](plugins/jglider/README.md) (frozen)
 - [Keep skill-only plugin](plugins/keep/README.md)
 - [GliderTrace plugin](plugins/glider-trace/README.md)
 
@@ -71,7 +73,7 @@ These agents give the work explicit product guidance. Small tasks can use the sk
 ## Price and privacy
 
 The products will always be free for non-commercial use. Commercial use is free for now.
-Future packages will expire 90 days after release. Existing packages retain their embedded expiry date. Update before expiry. See [pricing and license terms](https://glidermcp.com/pricing).
+Future packages will expire 90 days after release. Existing packages retain their embedded expiry date. Update before expiry. The last versions of the frozen products are under MIT and have no expiry date. See [pricing and license terms](https://glidermcp.com/pricing).
 
 Servers process code locally. Your MCP client controls what returned content reaches its model provider.
 See [privacy and telemetry](https://glidermcp.com/privacy) for product data policies and controls.

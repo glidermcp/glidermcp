@@ -10,8 +10,6 @@ body:
       options:
         - glider
         - glider-trace
-        - tglider
-        - scout
         - glidermcp-web
     validations:
       required: true

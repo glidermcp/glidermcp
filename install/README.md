@@ -10,9 +10,9 @@ Copy only the server entries you need into your existing configuration.
 | GliderTrace | `dotnet tool exec "glider-trace@*" --no-http-cache --verbosity quiet --` | .NET 10 SDK and NuGet access |
 | TGlider | `npx -y tglider@latest` | Node.js 24+ with npm and `npx` on `PATH` |
 | Scout | `npx -y @glidermcp/scout@latest` | Node.js 18+ and npm optional dependencies |
-| JGlider preview | `npx -y --ignore-scripts jglider@next` | Node.js 24+ and JDK 21+ |
+| JGlider | `npx -y --ignore-scripts jglider@next` | Node.js 24+ and JDK 21+ |
 
-Scout is frozen: its last version works, but gets no further releases. The example configurations no longer include it.
+TGlider, Scout, and JGlider are frozen: their last versions work, but get no further releases. The example configurations no longer include them.
 See the [product installation guides](https://glidermcp.com/products) for platform requirements and verification.
 
 ## Templates and project preload
@@ -81,7 +81,7 @@ A fixed or offline package still expires on its embedded expiry date.
 
 ## npm launchers and manual alternatives
 
-TGlider and Scout use explicit `@latest` selectors for stable packages. JGlider uses `@next` for its preview.
+TGlider and Scout use explicit `@latest` selectors. JGlider uses `@next`. All three are frozen, so these select their last versions.
 npx caches downloaded packages but can require registry access. Restart the MCP server to select an update.
 A running process keeps its selected package. Use an exact package version when you need a fixed release.
 
@@ -97,7 +97,7 @@ The last argument is one command string. For example:
 {"command":"cmd.exe","args":["/d","/s","/c","npx -y tglider@latest --workspace \"C:\\Projects\\MyApp\""]}
 ```
 
-Use the [TGlider](https://glidermcp.com/tglider/installation), [Scout](https://github.com/glidermcp/scout#readme), or [JGlider](https://glidermcp.com/jglider/installation) guide for your client's format.
+Use the [TGlider](https://github.com/glidermcp/tglider#install-and-connect), [Scout](https://github.com/glidermcp/scout#readme), or [JGlider](https://github.com/glidermcp/jglider#install-and-connect) guide for your client's format.
 Keep shell control characters out of a Windows command string.
 
 For global or offline use, install the required package version while online and launch its executable directly.
@@ -107,7 +107,7 @@ Set the client command to `tglider`, `scout`, or `jglider`, and remove the npx l
 On Windows, retain the cmd.exe wrapper for npm shims if your client requires it.
 
 Scout also supports [native installation](https://github.com/glidermcp/scout#readme) without Node.js.
-Use the same channel for manual updates. Fixed and offline installations still obey the package's embedded expiry.
+Use the same channel for manual updates. The last versions of these products have no expiry date. Earlier packages still stop after their embedded expiry date.
 
 Keep uses `@glidermcp/keep@next` for its alpha and a separately managed process.
 Follow [Keep setup](https://github.com/glidermcp/keep/blob/main/tools.md#setup); connect clients to the same token-protected HTTP endpoint.

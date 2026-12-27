@@ -1,13 +1,13 @@
 {
   "name": "tglider",
-  "version": "0.2.0",
-  "description": "Connect coding agents to the local TGlider TypeScript and JavaScript semantic MCP server.",
+  "version": "0.2.1",
+  "description": "Frozen, no further releases. Connect coding agents to the local TGlider TypeScript and JavaScript semantic MCP server.",
   "author": {
     "name": "GliderMCP",
     "email": "feedback@glidermcp.com",
     "url": "https://glidermcp.com"
   },
-  "homepage": "https://glidermcp.com/tglider",
+  "homepage": "https://github.com/glidermcp/tglider",
   "repository": "https://github.com/glidermcp/glidermcp.com",
   "license": "MIT",
   "keywords": [
@@ -22,14 +22,14 @@
   "interface": {
     "displayName": "TGlider",
     "shortDescription": "TypeScript and JavaScript semantic navigation for coding agents",
-    "longDescription": "Use TGlider to give Codex semantic TypeScript and JavaScript navigation, references, implementations, diagnostics, dependency topology, impact analysis, and previewable refactoring through a local MCP server.",
+    "longDescription": "TGlider is frozen and gets no further releases. Use TGlider to give Codex semantic TypeScript and JavaScript navigation, references, implementations, diagnostics, dependency topology, impact analysis, and previewable refactoring through a local MCP server.",
     "developerName": "GliderMCP",
     "category": "Coding",
     "capabilities": [
       "Interactive",
       "Write"
     ],
-    "websiteURL": "https://glidermcp.com/tglider",
+    "websiteURL": "https://github.com/glidermcp/tglider",
     "defaultPrompt": [
       "Use TGlider to load this TypeScript or JavaScript workspace and navigate symbols semantically before editing."
     ],

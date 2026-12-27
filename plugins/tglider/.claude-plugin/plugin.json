@@ -1,12 +1,12 @@
 {
   "name": "tglider",
-  "description": "Connect coding agents to the local TGlider TypeScript and JavaScript semantic MCP server.",
+  "description": "Frozen, no further releases. Connect coding agents to the local TGlider TypeScript and JavaScript semantic MCP server.",
   "author": {
     "name": "GliderMCP",
     "email": "feedback@glidermcp.com",
     "url": "https://glidermcp.com"
   },
-  "homepage": "https://glidermcp.com/tglider",
+  "homepage": "https://github.com/glidermcp/tglider",
   "repository": "https://github.com/glidermcp/glidermcp.com",
   "license": "MIT",
   "keywords": [
@@ -17,5 +17,5 @@
     "refactoring"
   ],
   "skills": "./skills/",
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

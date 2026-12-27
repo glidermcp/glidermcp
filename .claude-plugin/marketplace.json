@@ -20,7 +20,7 @@
     {
       "name": "tglider",
       "source": "./plugins/tglider",
-      "description": "TypeScript and JavaScript semantic navigation, diagnostics, references, dependency topology, and refactoring for Claude Code."
+      "description": "Frozen, no further releases. TypeScript and JavaScript semantic navigation, diagnostics, references, dependency topology, and refactoring for Claude Code."
     },
     {
       "name": "scout",
@@ -29,7 +29,7 @@
     },
     {
       "name": "jglider",
-      "description": "Read-only Java source and compiler evidence for the JGlider preview.",
+      "description": "Frozen, no further releases. Read-only Java source and compiler evidence for the JGlider preview.",
       "source": "./plugins/jglider"
     },
     {

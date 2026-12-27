@@ -27,23 +27,6 @@
         "--default-timeout",
         "30m"
       ]
-    },
-    "tglider": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "tglider@latest",
-        "--default-timeout",
-        "30m"
-      ]
-    },
-    "jglider": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "--ignore-scripts",
-        "jglider@next"
-      ]
     }
   }
 }

@@ -13,10 +13,10 @@ On Unix, use an installed UTF-8 locale for Unicode paths; `LC_ALL` overrides `LC
 
 The MCP server uses stdio. Add `--project /path/to/java-project` to preload a project, or use `load` after connection.
 On Windows, clients that cannot launch npm shims directly need `cmd.exe /d /s /c` around the command.
-Use the [installation guide](https://glidermcp.com/jglider/installation) for JSON examples.
+Use the [installation guide](https://github.com/glidermcp/jglider#install-and-connect) for JSON examples.
 
-The `next` tag selects the current preview. Restart the server to select an updated package.
-An exact selector such as `jglider@0.1.0-preview.1` keeps a fixed version. Registry access can be required by npx.
+JGlider is frozen. The `next` tag selects its last version, `0.1.0-preview.2`.
+An exact selector such as `jglider@0.1.0-preview.2` keeps a fixed version. Registry access can be required by npx.
 A global installation is optional; use `npm install --global --ignore-scripts jglider@next`, then launch `jglider` with server arguments only.
 
 ## Safe mode and trusted imports

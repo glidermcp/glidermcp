@@ -1,12 +1,12 @@
 {
   "name": "jglider",
-  "version": "0.1.0",
-  "description": "Read-only Java source and compiler evidence for the JGlider preview.",
+  "version": "0.1.1",
+  "description": "Frozen, no further releases. Read-only Java source and compiler evidence for the JGlider preview.",
   "author": {
     "name": "GliderMCP",
     "url": "https://glidermcp.com"
   },
-  "homepage": "https://glidermcp.com/jglider",
+  "homepage": "https://github.com/glidermcp/jglider",
   "repository": "https://github.com/glidermcp/glidermcp",
   "license": "MIT",
   "skills": "./skills/",
@@ -14,13 +14,13 @@
   "interface": {
     "displayName": "JGlider",
     "shortDescription": "Read-only Java source and compiler evidence for the JGlider preview.",
-    "longDescription": "Read-only Java source and compiler evidence for the JGlider preview.",
+    "longDescription": "JGlider is frozen and gets no further releases. Read-only Java source and compiler evidence for the JGlider preview.",
     "developerName": "GliderMCP",
     "category": "Coding",
     "capabilities": [
       "Interactive"
     ],
-    "websiteURL": "https://glidermcp.com/jglider",
+    "websiteURL": "https://github.com/glidermcp/jglider",
     "defaultPrompt": [
       "Use the jglider-java skill for this task."
     ],

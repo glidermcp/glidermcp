@@ -9,7 +9,7 @@ Local tools for coding agents. Start with **Glider** to navigate, analyze, edit,
 | Product and installation | What it does |
 | --- | --- |
 | [**Glider**](https://glidermcp.com/glider/installation) | C#/.NET navigation, diagnostics, analysis, edits, and refactors |
-| [**Keep alpha**](https://github.com/glidermcp/keep#setup) | Shared local documents and project knowledge |
+| [**Keep**](https://github.com/glidermcp/keep#setup) | Shared local documents and project knowledge |
 | [**GliderTrace**](https://glidermcp.com/glider-trace/installation) | Command execution, tests, and .NET runtime evidence |
 | [**TGlider**](https://github.com/glidermcp/tglider) (frozen) | TypeScript and JavaScript navigation, analysis, and edits |
 | [**JGlider**](https://github.com/glidermcp/jglider) (frozen) | Read-only Java source and compiler evidence |
@@ -72,8 +72,9 @@ These agents give the work explicit product guidance. Small tasks can use the sk
 
 ## Price and privacy
 
-The products will always be free for non-commercial use. Commercial use is free for now.
-Future packages will expire 90 days after release. Existing packages retain their embedded expiry date. Update before expiry. The last versions of the frozen products are under MIT and have no expiry date. See [pricing and license terms](https://glidermcp.com/pricing).
+Glider and GliderTrace are free for non-commercial use and for work on open-source projects. Other commercial use needs a paid license after a 30-day evaluation. One subscription covers both products.
+Keep is free for commercial use until its plans go on sale.
+Each Glider and GliderTrace package expires 90 days after its release. Update before expiry. The last versions of the frozen products are under MIT and have no expiry date. See [pricing and license terms](https://glidermcp.com/pricing).
 
 Servers process code locally. Your MCP client controls what returned content reaches its model provider.
 See [privacy and telemetry](https://glidermcp.com/privacy) for product data policies and controls.

@@ -14,7 +14,7 @@ Keep your existing manual HTTP registration: this plugin adds no duplicate conne
 Alternatively, install [only the skill directory](../../install/README.md#install-skills-without-duplicate-servers).
 Start a new client session and ask the agent to use the Keep skill.
 
-The `@glidermcp/keep@next` package is an alpha. The server needs a separate installation and update process.
+The `@glidermcp/keep` package contains the server. The server needs a separate installation and update process.
 Use the same token and store directory when you restart it. See the [tool and backup reference](https://github.com/glidermcp/keep/blob/main/tools.md).
 
 ## Example tasks

@@ -109,7 +109,7 @@ On Windows, retain the cmd.exe wrapper for npm shims if your client requires it.
 Scout also supports [native installation](https://github.com/glidermcp/scout#readme) without Node.js.
 Use the same channel for manual updates. The last versions of these products have no expiry date. Earlier packages still stop after their embedded expiry date.
 
-Keep uses `@glidermcp/keep@next` for its alpha and a separately managed process.
+Keep uses `@glidermcp/keep` and a separately managed process.
 Follow [Keep setup](https://github.com/glidermcp/keep/blob/main/tools.md#setup); connect clients to the same token-protected HTTP endpoint.
 Do not add a Keep stdio startup entry for each agent. Keep the same store and token across server restarts.
 

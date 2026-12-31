@@ -1,16 +1,16 @@
 # GliderMCP
 
-Local tools for coding agents. Start with **Glider** to navigate, analyze, edit, and refactor C#/.NET code through MCP.
+Local tools for coding agents. Start with **Glider**: it loads your C#/.NET solution with the .NET compiler and answers the questions of your agent through MCP.
 
-[Website](https://glidermcp.com) · [Documentation](https://glidermcp.com/docs) · [Report a problem](https://github.com/glidermcp/glidermcp/issues/new/choose)
+[Website](https://glidermcp.com) · [Documentation](https://glidermcp.com/docs) · [Security](https://glidermcp.com/security) · [Report a problem](https://github.com/glidermcp/glidermcp/issues/new/choose)
 
 ## Choose a product
 
 | Product and installation | What it does |
 | --- | --- |
-| [**Glider**](https://glidermcp.com/glider/installation) | C#/.NET navigation, diagnostics, analysis, edits, and refactors |
+| [**Glider**](https://glidermcp.com/docs/glider/installation) | C#/.NET navigation, diagnostics, analysis, edits, and refactors |
 | [**Keep**](https://github.com/glidermcp/keep#setup) | Shared local documents and project knowledge |
-| [**GliderTrace**](https://glidermcp.com/glider-trace/installation) | Command execution, tests, and .NET runtime evidence |
+| [**GliderTrace**](https://glidermcp.com/docs/glider-trace/installation) | Command execution, tests, and .NET runtime evidence |
 | [**TGlider**](https://github.com/glidermcp/tglider) (frozen) | TypeScript and JavaScript navigation, analysis, and edits |
 | [**JGlider**](https://github.com/glidermcp/jglider) (frozen) | Read-only Java source and compiler evidence |
 | [**Scout**](https://github.com/glidermcp/scout) (frozen) | Repository search |
@@ -70,16 +70,29 @@ and [runtime verifier](plugins/glider-trace/README.md#claude-code-specialist).
 The [TypeScript specialist](plugins/tglider/README.md#claude-code-specialist) and [Java specialist](plugins/jglider/README.md#claude-code-specialist) provide the same focused workflow.
 These agents give the work explicit product guidance. Small tasks can use the skills directly.
 
-## Price and privacy
+## Limits for companies
 
-Glider and GliderTrace are free for non-commercial use and for work on open-source projects. Other commercial use needs a paid license after a 30-day evaluation. One subscription covers both products.
+Glider and GliderTrace can run with read access only, with a chosen set of tools, offline, and with a call log on the computer. An administrator can set the limits for a computer in a policy file.
+These limits apply only to the tools of these two servers. They do not limit the shell or the edit tools of your agent.
+The project files of a solution can run code when a server loads it. See [what the servers read, run, and send](https://glidermcp.com/security).
+
+## Price and support
+
+Glider and GliderTrace are free for open-source projects and for non-commercial use. At work, you can try them for 30 days. After that, a subscription costs $10 a month or $100 a year per developer. One subscription covers both products.
 Keep is free for commercial use until its plans go on sale.
 Each Glider and GliderTrace package expires 90 days after its release. Update before expiry. The last versions of the frozen products are under MIT and have no expiry date. See [pricing and license terms](https://glidermcp.com/pricing).
 
-Servers process code locally. Your MCP client controls what returned content reaches its model provider.
-See [privacy and telemetry](https://glidermcp.com/privacy) for product data policies and controls.
+Subscribers get support by email at [support@glidermcp.com](mailto:support@glidermcp.com). We answer in 2 business days.
+Do not send private code to the public issue tracker; use the support address.
 
-## Support and contributions
+## Data and privacy
+
+Servers process code locally. Your MCP client controls what returned content reaches its model provider.
+Glider and GliderTrace send usage telemetry by default. `--no-telemetry` or `DO_NOT_TRACK=1` turns it off.
+See [privacy and telemetry](https://glidermcp.com/privacy) for product data policies and controls.
+Report a vulnerability to [security@glidermcp.com](mailto:security@glidermcp.com), not in a public issue.
+
+## Issues and contributions
 
 [Open an issue](https://github.com/glidermcp/glidermcp/issues/new/choose) and select the affected product or website.
 Documentation corrections, configuration fixes, and feature requests are welcome. See [contribution guidance](CONTRIBUTING.md).

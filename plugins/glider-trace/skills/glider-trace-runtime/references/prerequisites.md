@@ -13,7 +13,7 @@ It checks for the latest stable package at each server start. Existing servers k
 
 Check SDK selection from the server launch directory. A project `global.json` can select an older SDK without `tool exec`.
 The plugin uses the same launcher. It requires network access to refresh NuGet metadata at each start.
-See the [setup guide](https://glidermcp.com/glider-trace/setup#updates) for fixed versions, network requirements, and the global-install alternative.
+See the [setup guide](https://glidermcp.com/docs/glider-trace/setup#updates) for fixed versions, network requirements, and the global-install alternative.
 
 Follow the installed package's requirements when that version changes. Building and testing also require the repository's selected toolchain.
 A newer SDK does not automatically satisfy a pinned `global.json`, legacy targeting pack, test adapter, or workload requirement.

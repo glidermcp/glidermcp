@@ -23,13 +23,13 @@ See the [product installation guides](https://glidermcp.com/products) for platfo
 Retain existing settings and unrelated servers. The .NET launchers download packages on first use and cache package files.
 
 For Glider, we recommend a project configuration that preloads the selected solution with `--solution`.
-Use the [Glider configuration generator](https://glidermcp.com/glider/installation) to set your workspace and solution paths.
+Use the [Glider configuration generator](https://glidermcp.com/docs/glider/installation) to set your workspace and solution paths.
 Choose a `.sln`, `.slnx`, or `.csproj`. For a large solution, select a project when its scope is sufficient.
 The agent waits for the load to complete before it uses semantic tools.
 
 The portable templates and plugins omit machine-specific paths. Glider's agent selects a solution after connection when none is preloaded.
 For GliderTrace, set `--workspace` to your repository, or start the client from that repository.
-Use the [GliderTrace generator](https://glidermcp.com/glider-trace/installation) for an explicit workspace.
+Use the [GliderTrace generator](https://glidermcp.com/docs/glider-trace/installation) for an explicit workspace.
 
 ## Migrate an existing .NET connection
 

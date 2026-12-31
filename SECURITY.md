@@ -1,13 +1,19 @@
 # Security Policy
 
-If you believe you found a security issue, please do not post public exploit details in a public issue.
+Do not post a security problem in a public issue.
 
 ## Reporting
 
-Open a new issue in this repository titled `Security report: <short summary>` with limited details, and maintainers will follow up with a private channel if needed.
+Write to [security@glidermcp.com](mailto:security@glidermcp.com). Do not send passwords or keys.
 
 Include:
 
-- affected product (`glider`, `glider-trace`, `tglider`, `scout`, `glidermcp-web`)
+- affected product: Glider (`glider`), GliderTrace (`glider-trace`), Keep (`keep`), or the website (`glidermcp-web`)
 - affected version
 - high-level impact
+
+## Supported products
+
+Glider, GliderTrace, and Keep get fixes in new releases. TGlider, JGlider, and Scout are frozen: they get no security fixes.
+
+The [security page](https://glidermcp.com/security) says what Glider and GliderTrace read, run, and send.

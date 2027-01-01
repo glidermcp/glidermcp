@@ -21,10 +21,15 @@ Read `licenseType` and `notice` with `pricingUrl` and `termsUrl`. `valid` descri
 `free` identifies the free license terms for the installed version.
 Read the packaged LICENSE for permitted use, evaluation periods, and commercial requirements. These fields supply no credentials or account identifiers.
 
+CI and computers without a network use an organization license file: `GLIDER_LICENSE_KEY` (text), `GLIDER_LICENSE_FILE` (path), or `glider-trace license import FILE`.
+`organizationLicense` shows its label, short ID, source, and expiry. `licenseProblem` names each source that was checked and is not valid, the reason, and the license in use.
+Only with the action `replace_organization_license`, an owner or admin of the organization creates a new file. For another cause, such as a wrong path or a wrong clock, a new file does not help.
+The license text is a secret. Never read it, print it, or put it in a file of the repository.
+
 Each environment has a separate default profile under `~/.glidermcp/licenses/` and a separate vault namespace.
 Use `--profile-directory PATH` for an isolated CLI profile and `GLIDER_LICENSE_PROFILE_DIRECTORY` for the corresponding MCP process.
 Keep production and sandbox in separate directories. Glider and GliderTrace share the selected profile for the OS user.
-`glider-trace auth logout` clears local rights for both products that select that profile before remote cleanup.
+`glider-trace auth logout` clears the local rights of the signed-in developer for both products that select that profile before remote cleanup. An organization license stays active.
 
 Follow `action` for recovery. If `revocationPending` is true, repeat logout after service and credential access recover.
 

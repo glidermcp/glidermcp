@@ -72,7 +72,7 @@ These agents give the work explicit product guidance. Small tasks can use the sk
 
 ## Limits for companies
 
-Glider and GliderTrace can run with read access only, with a chosen set of tools, offline, and with a call log on the computer. An administrator can set the limits for a computer in a policy file.
+Glider and GliderTrace can run with read access only, with a chosen set of tools, offline, and with a call log on the computer. An administrator can set the limits for a computer in a policy file. For CI and computers without a network, an organization with a paid plan can use [a license file](https://glidermcp.com/docs/glider/guides/license#license-file).
 These limits apply only to the tools of these two servers. They do not limit the shell or the edit tools of your agent.
 The project files of a solution can run code when a server loads it. See [what the servers read, run, and send](https://glidermcp.com/security).
 

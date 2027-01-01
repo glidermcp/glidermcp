@@ -9,6 +9,10 @@ Never request or publish credentials, complete grants, or profile contents.
 - `commercial` requires verified production rights and includes `paidThrough`.
 - `sandbox` is a test grant. It can be `valid` while `commercialRights` remains false.
 
+- `organizationLicense` shows the label, short ID, source, and expiry of a license file for CI or an offline computer.
+- `licenseProblem` names each license source that was checked and is not valid, the reason, and the license in use. Tell the user.
+  Only with the action `replace_organization_license`, an owner or admin of the organization creates a new file. For another cause, such as a wrong path or a wrong clock, a new file does not help.
+
 `valid` describes the signed grant, not permission for free use. The packaged LICENSE controls the installed version.
 Follow `action` for recovery. `freeUse` shows the state of the free-use confirmation.
 
@@ -26,8 +30,11 @@ Use `glider license status --json` for local status and `glider license refresh`
 A valid grant works offline through its paid period. An expired production grant needs a successful renewal, or the package needs an update.
 MCP startup never opens a browser or requests input.
 
-`glider auth logout` clears local rights for Glider and GliderTrace when both use the selected profile.
+`glider auth logout` clears the local rights of the signed-in developer for Glider and GliderTrace when both use the selected profile. An organization license stays active.
 If `revocationPending` is true, repeat it after service and credential access recover.
+
+CI and computers without a network use an organization license file: `GLIDER_LICENSE_KEY` (text), `GLIDER_LICENSE_FILE` (path), or `glider license import FILE`.
+The license text is a secret. Never read it, print it, or put it in a file of the repository.
 
 ## Environments and storage
 
